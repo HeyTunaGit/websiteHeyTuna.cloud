@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&amp;family=Hanken+Grotesk:wght@400;500;600;700;800&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+:root{
+  --coral:       #12745A;
+  --coral-deep:  #0E5E49;
+  --coral-dark:  #0D5443;
+  --coral-tint:  #DCE6DC;
+  --coral-tint2: #C8D9CB;
+  --teal:        #569B76;
+  --teal-deep:   #0F4534;
+  --teal-tint:   #DCE6DA;
+  --ink:         #211D17;
+  --ink-2:       #5C554A;
+  --ink-3:       #948B7D;
+  --cream:       #EDE9E2;
+  --cream-2:     #E3DDD2;
+  --night:       #0F4534;
+  --night-2:     #135940;
+  --on-night:    #EBF1EA;
+  --pulpa:       #CF2A63;
+  --pulpa-deep:  #B22254;
+  --line:        rgba(33,29,23,.12);
+  --line-2:      rgba(33,29,23,.07);
+  --white:       #fff;
+
+  --sans:"Hanken Grotesk", system-ui, sans-serif;
+  --disp:"Bricolage Grotesque", system-ui, sans-serif;
+  --mono:"Spline Sans Mono", ui-monospace, monospace;
+
+  --maxw:1260px;
+  --gut: clamp(20px, 5vw, 76px);
+  --r:    18px;
+  --r-lg: 28px;
+  --r-xl: 40px;
+  --ease: cubic-bezier(.22,.61,.36,1);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{
+  margin:0;background:var(--cream);color:var(--ink);
+  font-family:var(--sans);font-size:17px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.045;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--pulpa);color:#fff}
+
+.display{font-family:var(--disp);font-weight:800;line-height:.96;letter-spacing:-.03em;
+  font-size:clamp(2.6rem, 6.2vw, 5.5rem)}
+.display em{font-style:normal;color:var(--coral)}
+.rotator{display:block;color:var(--pulpa);min-height:1.9em}
+.rotator .word{display:inline-block;white-space:nowrap;vertical-align:top}
+.rotator .ch{display:inline-block;overflow:hidden;vertical-align:top;line-height:.96}
+.rotator .inner{display:inline-block;will-change:transform,opacity;
+  transition:transform .55s cubic-bezier(.34,1.56,.4,1), opacity .42s ease}
+h2.title{font-family:var(--disp);font-weight:800;line-height:1;letter-spacing:-.028em;
+  font-size:clamp(2.2rem, 5vw, 4.2rem);margin:0}
+h2.title em{font-style:normal;color:var(--coral)}
+.lead{font-size:clamp(1.12rem,1.55vw,1.4rem);line-height:1.5;color:var(--ink-2);font-weight:400}
+.eyebrow{display:inline-flex;align-items:center;gap:.6em;font-family:var(--mono);font-weight:500;font-size:.74rem;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--coral-dark)}
+.eyebrow .fishmark{width:18px;height:12px;color:var(--coral)}
+
+.wrap{max-width:var(--maxw);margin:0 auto;padding-inline:var(--gut);position:relative;z-index:2}
+section{position:relative;z-index:2}
+.sec-pad{padding-block:clamp(70px,10vw,140px)}
+.sec-head{display:flex;flex-direction:column;gap:18px;max-width:780px}
+.sec-num{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-weight:500;
+  font-size:.82rem;letter-spacing:.04em;color:var(--ink-3)}
+.sec-num b{color:var(--coral);font-weight:800}
+
+.btn{--bg:var(--ink);--fg:var(--cream);display:inline-flex;align-items:center;gap:.55em;
+  font-family:var(--sans);font-weight:700;font-size:.97rem;background:var(--bg);color:var(--fg);
+  padding:14px 24px;border-radius:999px;border:1.5px solid var(--bg);cursor:pointer;
+  transition:transform .25s var(--ease),background .25s,border-color .25s,color .25s,box-shadow .25s;
+  white-space:normal;flex-wrap:wrap;justify-content:center;text-align:center;min-height:50px;max-width:100%}
+.btn:hover{transform:translateY(-2px)}
+.btn .arw{transition:transform .3s var(--ease)}
+.btn:hover .arw{transform:translateX(4px)}
+.btn--accent{--bg:var(--pulpa);--fg:#fff;border-color:var(--pulpa);box-shadow:0 10px 26px -12px var(--pulpa-deep)}
+.btn--accent:hover{--bg:var(--pulpa-deep);border-color:var(--pulpa-deep)}
+.btn--ghost{--bg:transparent;--fg:var(--ink);border-color:var(--line)}
+.btn--ghost:hover{border-color:var(--ink)}
+.btn--lg{padding:17px 30px;font-size:1.04rem;min-height:58px}
+
+.nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,border-color .3s,box-shadow .3s;border-bottom:1.5px solid transparent}
+.nav.scrolled{background:color-mix(in oklab,var(--cream) 84%,transparent);
+  -webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%);border-bottom-color:var(--line)}
+.nav-in{max-width:var(--maxw);margin:0 auto;padding:13px var(--gut);display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:11px}
+.brand .tile{width:40px;height:40px;flex:none}
+.brand .wm{font-family:var(--disp);font-weight:800;font-size:1.42rem;letter-spacing:-.03em;color:var(--ink)}
+.brand .wm b{color:var(--coral);font-weight:800}
+.nav-links{display:flex;align-items:center;gap:30px;font-size:.96rem;font-weight:600}
+.nav-links a{color:var(--ink-2)}
+.nav-links a:hover{color:var(--ink)}
+.nav-cta{display:flex;align-items:center;gap:12px}
+.burger{display:none;background:none;border:0;cursor:pointer;padding:8px;color:var(--ink)}
+@media (max-width:940px){.nav-links{display:none}.burger{display:inline-flex}.nav-cta .btn{display:none}}
+
+.hero{padding-top:clamp(118px,16vh,184px);padding-bottom:clamp(40px,6vw,80px);overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(28px,4vw,60px);align-items:center}
+.hero-badge{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-weight:500;font-size:.72rem;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--coral-dark);background:var(--coral-tint);
+  padding:8px 15px;border-radius:999px;margin-bottom:28px}
+.hero-badge .dot{width:8px;height:8px;border-radius:50%;background:var(--pulpa);animation:pulse 2.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in oklab,var(--pulpa) 55%,transparent)}70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.hero h1{margin:0 0 26px}
+.hero .lead{max-width:34ch}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+.hero-trust{display:flex;align-items:center;gap:14px;margin-top:30px;color:var(--ink-3);font-size:.92rem;font-weight:600}
+.hero-trust .av{display:flex}
+.hero-trust .av span{width:30px;height:30px;border-radius:50%;border:2px solid var(--cream);margin-left:-9px;
+  background:var(--coral-tint2);display:grid;place-items:center;font-family:var(--disp);font-weight:700;font-size:.8rem;color:var(--coral-dark)}
+.hero-trust .av span:first-child{margin-left:0}
+
+.hero-stage{position:relative;aspect-ratio:1/1;max-width:470px;margin-inline:auto;width:100%}
+.hero-panel{position:absolute;inset:0;border-radius:clamp(40px,9vw,72px);
+  background:radial-gradient(120% 120% at 30% 20%, #1A8A69 0%, var(--coral) 42%, var(--coral-deep) 100%);
+  box-shadow:0 40px 90px -40px var(--coral-deep), inset 0 2px 0 rgba(255,255,255,.25);overflow:hidden}
+.hero-panel::after{content:"";position:absolute;inset:0;opacity:.5;
+  background-image:radial-gradient(rgba(255,255,255,.18) 1.3px, transparent 1.4px);background-size:22px 22px}
+.hero-tuna{position:absolute;width:74%;left:13%;top:50%;transform:translateY(-50%);color:#fff;
+  filter:drop-shadow(0 18px 30px rgba(8,40,30,.35));animation:swim 7s ease-in-out infinite}
+@keyframes swim{0%,100%{transform:translateY(-54%) rotate(-3deg)}50%{transform:translateY(-46%) rotate(2deg)}}
+@media (prefers-reduced-motion: reduce){.hero-tuna{animation:none}}
+.hero-chip{position:absolute;background:var(--cream);border-radius:16px;padding:12px 16px;
+  box-shadow:0 20px 40px -20px rgba(33,29,23,.5);display:flex;align-items:center;gap:11px}
+.hero-chip .k{font-family:var(--disp);font-weight:800;font-size:1.5rem;line-height:1;color:var(--ink)}
+.hero-chip .k span{color:var(--coral)}
+.hero-chip .t{font-size:.74rem;font-weight:600;color:var(--ink-2);line-height:1.25;max-width:13ch}
+.hero-chip.c1{left:-6%;bottom:14%}
+.hero-chip.c2{right:-4%;top:12%}
+.bubble{position:absolute;border-radius:50%;background:rgba(255,255,255,.35)}
+@media (max-width:880px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-stage{max-width:380px;margin-top:8px}
+  .hero-chip.c1{left:0}.hero-chip.c2{right:0}
+}
+
+.marquee{background:var(--coral);color:#fff;overflow:hidden;padding:16px 0}
+.marquee-track{display:flex;width:max-content;animation:slide 32s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+@media (prefers-reduced-motion: reduce){.marquee-track{animation:none;flex-wrap:wrap;justify-content:center}}
+@keyframes slide{to{transform:translateX(-50%)}}
+.marquee span{font-family:var(--disp);font-weight:700;font-size:1.32rem;display:inline-flex;align-items:center;gap:38px;white-space:nowrap;padding-right:38px;letter-spacing:-.01em}
+.marquee .fishmark{width:24px;height:15px;opacity:.85}
+
+.dist-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:50px}
+.card{background:var(--white);border:1.5px solid var(--line);border-radius:var(--r-lg);padding:28px 26px 30px;
+  transition:transform .3s var(--ease),box-shadow .3s,border-color .3s}
+.card:hover{transform:translateY(-4px);box-shadow:0 26px 50px -30px rgba(33,29,23,.45);border-color:var(--coral-tint2)}
+.badge-n{width:42px;height:42px;border-radius:13px;background:var(--coral-tint);color:var(--coral-dark);
+  display:grid;place-items:center;font-family:var(--disp);font-weight:800;font-size:1.05rem;margin-bottom:18px}
+.card h3{font-family:var(--disp);font-weight:700;font-size:1.4rem;letter-spacing:-.02em;margin:0 0 8px;line-height:1.1}
+.card p{margin:0;color:var(--ink-2);font-size:1rem;line-height:1.5}
+@media (max-width:860px){.dist-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.dist-grid{grid-template-columns:1fr}}
+
+.odoo{background:var(--cream-2);border-block:1.5px solid var(--line)}
+.odoo-top{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,60px);align-items:end}
+.odoo-feats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:50px}
+.feat{background:var(--cream);border:1.5px solid var(--line);border-radius:var(--r);padding:24px 22px 26px;
+  transition:transform .3s var(--ease),box-shadow .3s}
+.feat:hover{transform:translateY(-4px);box-shadow:0 22px 44px -28px rgba(33,29,23,.45)}
+.card,.feat{position:relative;isolation:isolate}
+.card::before,.feat::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;
+  background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%), rgba(18,116,90,.13), transparent 62%);
+  opacity:0;transition:opacity .35s ease;pointer-events:none}
+.card:hover::before,.feat:hover::before{opacity:1}
+.feat .ic{width:40px;height:40px;border-radius:12px;background:var(--coral);color:#fff;display:grid;place-items:center;margin-bottom:18px}
+.feat .ic svg{width:22px;height:22px}
+.feat h4{margin:0 0 7px;font-family:var(--disp);font-weight:700;font-size:1.16rem;letter-spacing:-.01em}
+.feat p{margin:0;font-size:.95rem;color:var(--ink-2);line-height:1.45}
+.odoo-switch{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:46px;padding:26px 32px;
+  background:var(--cream);border:1.5px dashed var(--coral-tint2);border-radius:var(--r-lg)}
+.odoo-switch .from{color:var(--ink-3);font-weight:600;font-size:1.1rem}
+.odoo-switch .arw{color:var(--coral);font-family:var(--disp);font-weight:800;font-size:1.5rem}
+.odoo-switch .to{font-family:var(--disp);font-weight:800;font-size:1.5rem;letter-spacing:-.02em}
+.odoo-switch .to em{font-style:normal;color:var(--coral)}
+@media (max-width:880px){.odoo-top{grid-template-columns:1fr}.odoo-feats{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.odoo-feats{grid-template-columns:1fr}}
+
+.method{background:var(--night);color:var(--on-night);position:relative;overflow:hidden}
+.method-bg{position:absolute;inset:0;z-index:0;overflow:hidden;background:var(--night);opacity:var(--method-bg-opacity,1);transition:opacity .4s ease}
+.method-bg canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.method-bg .ov{position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(15,69,52,.62) 0%,rgba(15,69,52,.2) 46%,rgba(15,69,52,.58) 100%)}
+.method-bg::after{content:"";position:absolute;inset:0;pointer-events:none;
+  box-shadow:inset 0 0 170px 50px rgba(15,69,52,.95)}
+.method .eyebrow{color:#8FCDAC}
+.method .sec-num{color:#7FA38C}
+.method-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(34px,5vw,76px);align-items:start}
+.method h2{font-family:var(--disp);font-weight:800;font-size:clamp(2.2rem,4.6vw,3.9rem);line-height:1;letter-spacing:-.028em;margin:16px 0 0}
+.method h2 em{font-style:normal;color:var(--coral)}
+.method p{color:#C2D3C4;line-height:1.62}
+.method .body p+p{margin-top:18px}
+.stat-row{margin-top:8px;border-top:1px solid rgba(246,236,227,.16)}
+.stat{padding:22px 0;border-bottom:1px solid rgba(246,236,227,.16);display:flex;align-items:center;gap:20px}
+.stat .v{width:58px;flex:none;height:58px;border-radius:15px;background:rgba(255,255,255,.10);color:#8FCDAC;
+  display:grid;place-items:center;font-family:var(--disp);font-weight:800;font-size:1.7rem}
+.stat .l b{display:block;color:#fff;font-family:var(--disp);font-weight:700;font-size:1.08rem;letter-spacing:-.01em;margin-bottom:3px}
+.stat .l span{color:#9FB6A4;font-size:.92rem}
+@media (max-width:860px){.method-grid{grid-template-columns:1fr}}
+.team{margin-top:clamp(48px,6vw,82px)}
+.team-lab{font-family:var(--mono);font-weight:500;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#8FCDAC;margin:0 0 26px;display:inline-flex;align-items:center;gap:.6em}
+.team-lab .fishmark{width:18px;height:12px;color:#8FCDAC}
+.team-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+@media (max-width:980px){.team-grid{grid-template-columns:repeat(2,1fr)}}
+.member{background:rgba(255,255,255,.06);border:1.5px solid rgba(246,236,227,.16);border-radius:var(--r-lg);padding:26px 24px 28px;transition:transform .3s var(--ease),background .3s,border-color .3s}
+.member:hover{transform:translateY(-4px);background:rgba(255,255,255,.09);border-color:rgba(143,205,172,.45)}
+.member .avatar{width:78px;height:78px;border-radius:50%;overflow:hidden;display:grid;place-items:center;font-family:var(--disp);font-weight:800;font-size:1.9rem;color:#fff;background:linear-gradient(150deg,var(--coral),var(--coral-deep));box-shadow:0 12px 26px -14px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.2);outline:1.5px solid rgba(143,205,172,.3);outline-offset:3px;margin-bottom:20px}
+.member .avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.member h4{font-family:var(--disp);font-weight:800;font-size:1.35rem;letter-spacing:-.02em;margin:0;color:#fff;line-height:1.05}
+.member .role{font-family:var(--mono);font-weight:500;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:#8FCDAC;margin:7px 0 12px;display:block}
+.member p{margin:0;color:#C2D3C4;font-size:.96rem;line-height:1.5}
+@media (max-width:760px){.team-grid{grid-template-columns:1fr}}
+
+.tabs-head{display:flex;flex-wrap:wrap;gap:10px;margin-top:46px;position:relative}
+.tab-ind{position:absolute;top:0;left:0;height:48px;border-radius:999px;background:var(--coral);
+  box-shadow:0 10px 24px -12px var(--coral-deep);z-index:0;pointer-events:none;
+  transition:left .45s var(--ease),top .45s var(--ease),width .45s var(--ease)}
+.tab{position:relative;z-index:1;appearance:none;border:1.5px solid var(--line);background:var(--white);cursor:pointer;
+  font-family:var(--sans);font-size:.98rem;font-weight:700;color:var(--ink-2);padding:12px 20px;border-radius:999px;
+  display:inline-flex;align-items:center;gap:10px;transition:color .25s,border-color .25s;min-height:48px}
+.tab .tn{font-family:var(--disp);font-weight:800;font-size:.82rem;color:var(--coral);transition:color .25s}
+.tab:hover{border-color:var(--coral-tint2);color:var(--ink)}
+.tab.active{background:transparent;border-color:transparent;color:#fff}
+.tab.active .tn{color:rgba(255,255,255,.85)}
+
+.method .wave-top,.method .wave-bottom{position:absolute;left:0;width:100%;z-index:3;line-height:0;pointer-events:none}
+.method .wave-top{top:-1px}
+.method .wave-bottom{bottom:-1px}
+.method .wave-top svg,.method .wave-bottom svg{display:block;width:100%;height:clamp(28px,4.2vw,54px)}
+
+.steps{list-style:none;margin:54px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative}
+.steps::before{content:"";position:absolute;left:22px;right:22px;top:22px;height:2px;
+  background:repeating-linear-gradient(90deg,var(--coral-tint2) 0 9px,transparent 9px 17px)}
+.step{position:relative;padding-right:26px}
+.step-n{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;
+  background:var(--coral);color:#fff;font-family:var(--mono);font-weight:600;font-size:.92rem;
+  position:relative;z-index:1;box-shadow:0 0 0 7px var(--cream),0 10px 22px -12px var(--coral-deep)}
+.step h3{font-family:var(--disp);font-weight:700;font-size:1.32rem;letter-spacing:-.01em;margin:22px 0 8px}
+.step p{margin:0;color:var(--ink-2);font-size:.98rem;line-height:1.5}
+@media (max-width:820px){.steps{grid-template-columns:1fr 1fr;gap:34px 24px}.steps::before{display:none}}
+@media (max-width:520px){.steps{grid-template-columns:1fr}}
+.panel{display:none;margin-top:34px;background:var(--white);border:1.5px solid var(--line);border-radius:var(--r-xl);
+  padding:clamp(22px,3vw,40px);box-shadow:0 30px 70px -50px rgba(33,29,23,.5)}
+.panel.active{display:block;animation:fade .5s var(--ease)}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:8px}
+.panel-head h3{font-family:var(--disp);font-weight:800;font-size:clamp(1.7rem,3vw,2.4rem);margin:0;letter-spacing:-.02em}
+.panel-head .pdesc{color:var(--ink-2);max-width:44ch;font-size:1.02rem}
+.kpi-table{width:100%;border-collapse:collapse;font-size:.96rem;margin-top:14px;font-variant-numeric:tabular-nums}
+.kpi-table thead th{font-family:var(--mono);font-weight:500;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);
+  text-align:left;padding:0 16px 12px;border-bottom:1.5px solid var(--line)}
+.kpi-table tbody td{padding:18px 16px;border-bottom:1px solid var(--line-2);vertical-align:top}
+.kpi-table tbody tr{transition:background .2s}
+.kpi-table tbody tr:hover{background:var(--cream)}
+.kpi-table .uc{font-family:var(--disp);font-weight:700;font-size:1.06rem;letter-spacing:-.01em;width:23%}
+.kpi-table .mods{color:var(--ink-2);width:22%}
+.kpi-table .crit{color:var(--ink-2);width:35%}
+.kpi-table .kpi{width:20%}
+.kpi-pill{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-weight:500;font-size:.74rem;color:var(--teal-deep);
+  background:var(--teal-tint);padding:6px 12px;border-radius:999px}
+@media (max-width:780px){
+  .kpi-table thead{display:none}
+  .kpi-table,.kpi-table tbody,.kpi-table tr,.kpi-table td{display:block;width:100%!important}
+  .kpi-table tbody tr{border:1.5px solid var(--line);border-radius:var(--r);padding:6px 4px;margin-bottom:14px}
+  .kpi-table tbody td{border-bottom:1px solid var(--line-2);padding:11px 16px}
+  .kpi-table tbody td:last-child{border-bottom:0}
+  .kpi-table td::before{content:attr(data-l);display:block;font-weight:700;font-size:.62rem;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--ink-3);margin-bottom:5px}
+}
+
+.ref{background:var(--coral);color:#fff;border-block:1.5px solid var(--coral-deep)}
+.ref-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(34px,5vw,70px);align-items:center}
+.ref .eyebrow{color:#fff;opacity:.9}
+.ref .eyebrow .fishmark{color:#fff}
+.ref-pct{font-family:var(--disp);font-weight:800;font-size:clamp(6rem,16vw,12rem);line-height:.8;letter-spacing:-.05em}
+.ref-pct sup{font-size:.32em;vertical-align:top}
+.ref h2{font-family:var(--disp);font-weight:800;font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.04;letter-spacing:-.02em;margin:14px 0 0}
+.ref p{color:rgba(255,255,255,.92);line-height:1.55}
+.ref-list{margin:22px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:11px}
+.ref-list li{display:flex;gap:12px;align-items:flex-start;color:rgba(255,255,255,.94)}
+.ref-list li svg{flex:none;margin-top:3px;color:#fff}
+
+.card-form{background:var(--white);border:1.5px solid var(--line);border-radius:var(--r-xl);padding:clamp(24px,3vw,40px);
+  box-shadow:0 40px 90px -55px rgba(33,29,23,.6);color:var(--ink)}
+.form-eyebrow{font-family:var(--mono);font-weight:500;font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--teal-deep)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:16px}
+.field{display:flex;flex-direction:column;gap:7px;min-width:0}
+.field.full{grid-column:1/-1}
+.field label{font-family:var(--mono);font-weight:500;font-size:.7rem;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-2)}
+.field label .req{color:var(--coral)}
+.field input,.field select,.field textarea{font-family:var(--sans);font-size:1rem;color:var(--ink);
+  background:var(--cream);border:1.5px solid var(--line);border-radius:13px;padding:13px 15px;outline:none;
+  transition:border-color .2s,background .2s,box-shadow .2s;width:100%}
+.field textarea{resize:vertical;min-height:104px}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--coral);background:var(--white);box-shadow:0 0 0 3px var(--coral-tint)}
+.field select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath fill='%23938981' d='M0 0h12L6 8z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 15px center;padding-right:36px}
+.seg{display:inline-flex;background:var(--cream);border:1.5px solid var(--line);border-radius:999px;padding:3px}
+.seg label{cursor:pointer;font-weight:700;font-size:.92rem;color:var(--ink-2);padding:9px 20px;border-radius:999px;transition:.2s;text-transform:none;letter-spacing:0}
+.seg input{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px;margin:0}
+.seg input:checked + label{background:var(--coral);color:#fff}
+.form-ok{display:none;align-items:center;gap:10px;margin-top:14px;color:var(--coral-dark);font-weight:700;font-size:.95rem}
+.form-ok.show{display:flex}
+@media (max-width:600px){.form-grid{grid-template-columns:1fr}}
+
+.cta-grid{display:grid;grid-template-columns:.82fr 1.18fr;gap:clamp(34px,5vw,70px);align-items:start}
+@media (max-width:900px){.cta-grid,.ref-grid{grid-template-columns:1fr}}
+
+.foot{background:var(--night);color:var(--on-night);padding-block:62px 28px}
+.foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:36px;margin-bottom:44px}
+.foot .brand .wm{color:#fff}
+.foot p{color:#A8BFAD;max-width:38ch;line-height:1.6;margin-top:16px}
+.foot h5{font-family:var(--mono);font-weight:500;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:#7FA38C;margin:0 0 16px}
+.foot ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:11px}
+.foot ul a{color:#C2D3C4;font-weight:500}
+.foot ul a:hover{color:#fff}
+.foot-bot{border-top:1px solid rgba(246,236,227,.14);padding-top:22px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:#7E9A87;font-size:.84rem;font-weight:600}
+@media (max-width:760px){.foot-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.foot-grid{grid-template-columns:1fr}}
+
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){.reveal{opacity:1!important;transform:none!important;transition:none}}
+
+.mmenu{position:fixed;inset:0;z-index:60;background:var(--cream);transform:translateY(-100%);transition:transform .4s var(--ease);display:flex;flex-direction:column;padding:24px var(--gut)}
+.mmenu.open{transform:none}
+.mmenu .mtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
+.mmenu a{font-family:var(--disp);font-weight:700;font-size:1.9rem;padding:14px 0;border-bottom:1px solid var(--line)}
+.mmenu .btn{margin-top:24px;justify-content:center}
+
+.trust{border-block:1.5px solid var(--line);background:var(--cream)}
+.trust-in{padding-block:clamp(30px,4vw,46px)}
+.trust-lab{font-family:var(--mono);font-weight:500;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-3);text-align:center;margin:0 0 26px}
+.trust-lab b{color:var(--coral);font-weight:600}
+.trust-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:clamp(22px,4vw,52px)}
+.client{display:inline-flex;align-items:center;gap:10px;text-decoration:none;
+  opacity:.6;filter:grayscale(1);transition:opacity .3s,filter .3s,transform .3s var(--ease)}
+.client:hover{opacity:1;filter:grayscale(0);transform:translateY(-2px)}
+.client-ico{width:28px;height:28px;object-fit:contain;border-radius:6px;flex:none}
+.client-name{font-family:var(--disp);font-weight:700;font-size:clamp(1.05rem,1.9vw,1.3rem);letter-spacing:-.02em;color:var(--ink-2);white-space:nowrap}
+@media (max-width:560px){.trust-row{gap:22px 34px}}
+
+.cockpit{position:relative;overflow:hidden;border-bottom:1.5px solid var(--line);
+  background:
+    radial-gradient(130% 90% at 82% 28%, var(--nopal-soft) 0%, transparent 52%),
+    linear-gradient(180deg, var(--cream) 0%, #E8EFEA 60%, #E1EAE2 100%)}
+.cockpit-grid{display:grid;grid-template-columns:.86fr 1.14fr;gap:clamp(34px,5vw,72px);align-items:center}
+.cockpit .lead{max-width:42ch}
+.cockpit-points{margin:26px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:14px}
+.cockpit-points li{display:flex;gap:12px;align-items:flex-start;color:var(--ink-2);font-size:1rem;line-height:1.5}
+.cockpit-points svg{flex:none;width:21px;height:21px;color:var(--coral);margin-top:2px}
+.cockpit-points b{color:var(--ink);font-weight:700}
+.cockpit-note{margin-top:24px;font-family:var(--mono);font-size:.78rem;letter-spacing:.02em;color:var(--ink-3);
+  display:inline-flex;align-items:center;gap:8px}
+.cockpit-note .pulse-dot{width:8px;height:8px;border-radius:50%;background:var(--coral);animation:pulse2 2.6s infinite}
+@keyframes pulse2{0%{box-shadow:0 0 0 0 color-mix(in oklab,var(--coral) 50%,transparent)}70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
+
+.device{background:var(--white);border:1.5px solid var(--line);border-radius:var(--r-lg);
+  box-shadow:0 50px 100px -55px rgba(33,29,23,.55),0 4px 14px -8px rgba(33,29,23,.18);overflow:hidden;position:relative}
+.device-stage{position:relative}
+.device-stage::before{content:"";position:absolute;z-index:0;inset:24px -18px -22px 18px;border-radius:var(--r-lg);
+  background:color-mix(in oklab,var(--white) 62%,transparent);border:1.5px solid var(--line);
+  box-shadow:0 40px 80px -50px rgba(33,29,23,.45)}
+.device-stage .device{position:relative;z-index:1}
+.device-bar{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1.5px solid var(--line);background:var(--cream)}
+.device-bar .dots{display:flex;gap:6px}
+.device-bar .dots span{width:10px;height:10px;border-radius:50%;background:var(--line-2);border:1.5px solid var(--line)}
+.device-bar .tt{font-family:var(--mono);font-size:.74rem;color:var(--ink-2);font-weight:500;letter-spacing:.02em}
+.device-bar .live{margin-left:auto;display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:.68rem;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--coral);font-weight:600}
+.device-bar .live i{width:7px;height:7px;border-radius:50%;background:var(--coral);animation:pulse2 2.6s infinite;font-style:normal}
+.device-body{padding:8px 8px 12px}
+.run{display:grid;grid-template-columns:24px 1fr auto;gap:14px;align-items:center;padding:15px 16px;border-radius:14px;
+  transition:background .25s}
+.run + .run{border-top:1px solid var(--line-2)}
+.run:hover{background:var(--cream)}
+.run .rk{width:24px;height:24px;border-radius:8px;display:grid;place-items:center;background:var(--coral-tint);color:var(--coral-dark);flex:none}
+.run .rk svg{width:14px;height:14px}
+.run .rt{min-width:0}
+.run .rt b{display:block;font-family:var(--disp);font-weight:700;font-size:1.02rem;letter-spacing:-.01em;line-height:1.15}
+.run .rt span{font-family:var(--mono);font-size:.76rem;color:var(--ink-3)}
+.run .rs{font-family:var(--mono);font-weight:600;font-size:.78rem;display:inline-flex;align-items:center;gap:7px;
+  padding:6px 11px;border-radius:999px;white-space:nowrap}
+.run .rs.ok{color:var(--coral-dark);background:var(--coral-tint)}
+.run .rs.run-now{color:var(--teal-deep);background:var(--teal-tint)}
+.run .rs .tick{width:13px;height:13px}
+.run .rs.run-now .spin{width:12px;height:12px;border:2px solid color-mix(in oklab,var(--teal-deep) 35%,transparent);
+  border-top-color:var(--teal-deep);border-radius:50%;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.device-foot{margin:6px 8px 4px;padding:13px 16px;border-top:1.5px solid var(--line);display:flex;align-items:center;gap:10px;
+  font-size:.86rem;color:var(--ink-2)}
+.device-foot svg{width:17px;height:17px;color:var(--coral);flex:none}
+.device-foot b{color:var(--ink);font-weight:700}
+.cockpit:not(.lit) .run{opacity:0;transform:translateY(8px)}
+.cockpit.lit .run{opacity:1;transform:none;transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.cockpit.lit .run:nth-child(1){transition-delay:.05s}
+.cockpit.lit .run:nth-child(2){transition-delay:.22s}
+.cockpit.lit .run:nth-child(3){transition-delay:.39s}
+.cockpit.lit .run:nth-child(4){transition-delay:.56s}
+@media (prefers-reduced-motion:reduce){.cockpit .run{opacity:1!important;transform:none!important}}
+@media (max-width:880px){.cockpit-grid{grid-template-columns:1fr}}
+
+.demo-dock{position:fixed;right:clamp(16px,3vw,28px);bottom:clamp(16px,3vw,26px);z-index:45;
+  opacity:0;transform:translateY(16px) scale(.96);pointer-events:none;
+  transition:opacity .4s var(--ease),transform .4s var(--ease)}
+.demo-dock.show{opacity:1;transform:none;pointer-events:auto}
+.demo-dock .btn{box-shadow:0 18px 40px -16px var(--pulpa-deep),0 2px 8px -2px rgba(33,29,23,.3)}
+.demo-dock .btn .dot{width:8px;height:8px;border-radius:50%;background:#fff;animation:pulse 2.4s infinite;margin-right:2px}
+@media (prefers-reduced-motion:reduce){.demo-dock{transition:opacity .25s}.demo-dock:not(.show){transform:none}}
+@media (max-width:600px){.demo-dock{right:14px;left:14px;bottom:14px}.demo-dock .btn{width:100%;justify-content:center}}
+</style>
+</helmet>
+
+<div style="{{ rootStyle }}">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="tuna" viewBox="0 0 128 72">
+    <path fill="currentColor" d="M73.9 20.5 57.3 1.2 51.8 21.9Z"></path>
+    <path fill="currentColor" d="M33.4 39 2.1 16.4Q24.2 44 2.1 71.6L33.4 49Q24.2 44 33.4 39Z"></path>
+    <path fill="currentColor" d="M31.6 37.9C61 16.4 90.4 22.5 118 44 90.4 65.5 61 71.6 31.6 50.1Z"></path>
+    <circle cx="97.8" cy="39.6" r="4.1" fill="#1b1714"></circle>
+  </symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M20 6 9 17l-5-5"></path></symbol>
+</svg>
+
+<nav class="nav" id="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top" aria-label="HeyTuna inicio">
+      <svg class="tile" viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="14" fill="#12745A"></rect><g transform="translate(7 13) scale(.27)" style="color:#fff"><use href="#tuna"></use></g></svg>
+      <span class="wm">Hey<b>Tuna</b></span>
+    </a>
+    <div class="nav-links">
+      <a href="#odoo">¿Qué es Odoo?</a>
+      <a href="#industrias">Industrias</a>
+      <a href="#nosotros">Quiénes Somos</a>
+    </div>
+    <div class="nav-cta">
+      <a href="#demo" class="btn btn--accent">Solicitar Demo <span class="arw">→</span></a>
+      <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"></path></svg></button>
+    </div>
+  </div>
+</nav>
+
+<div class="mmenu" id="mmenu">
+  <div class="mtop">
+    <a class="brand" href="#top"><svg class="tile" viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="14" fill="#12745A"></rect><g transform="translate(7 13) scale(.27)" style="color:#fff"><use href="#tuna"></use></g></svg><span class="wm">Hey<b>Tuna</b></span></a>
+    <button class="burger" id="mclose" aria-label="Cerrar menú"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+  </div>
+  <a href="#odoo">¿Qué es Odoo?</a>
+  <a href="#industrias">Industrias</a>
+  <a href="#nosotros">Quiénes Somos</a>
+  <a href="#demo" class="btn btn--accent btn--lg">Solicitar Demo →</a>
+</div>
+
+<span id="top"></span>
+
+<header class="hero wrap">
+  <div class="hero-grid">
+    <div>
+      <div class="hero-badge"><span class="dot"></span> Partner Oficial de Odoo · Argentina</div>
+      <h1 class="display reveal">Implementamos Odoo <span class="rotator" data-rotate="[&quot;sin soltarte la mano.&quot;,&quot;con soporte local.&quot;,&quot;sin frenar tu negocio.&quot;,&quot;y nos quedamos.&quot;]">sin soltarte la mano.</span></h1>
+      <p class="lead reveal">Expertos en Odoo apasionados por el crecimiento de las PyMEs. Equipo técnico y funcional senior — y también dueños de pymes. Entendemos la complejidad de operar en Argentina.</p>
+      <div class="hero-actions reveal">
+        <a href="#demo" class="btn btn--accent btn--lg">Solicitar Demo <span class="arw">→</span></a>
+        <a href="#odoo" class="btn btn--ghost btn--lg">¿Qué es Odoo?</a>
+      </div>
+      <div class="hero-trust reveal">
+        <span class="av"><span>T</span><span>F</span><span>+</span></span>
+        Equipo local — técnico y funcional senior. Sin call centers.
+      </div>
+    </div>
+
+    <div class="reveal">
+      <div class="hero-stage">
+        <div class="hero-panel">
+          <span class="bubble" style="width:14px;height:14px;left:22%;top:24%"></span>
+          <span class="bubble" style="width:8px;height:8px;left:70%;top:30%"></span>
+          <span class="bubble" style="width:10px;height:10px;left:60%;top:68%"></span>
+          <svg class="hero-tuna" viewBox="0 0 128 72"><use href="#tuna"></use></svg>
+        </div>
+        <div class="hero-chip c1"><div class="k"><span data-count="100">0</span><span>%</span></div><div class="t">soporte local de verdad</div></div>
+        <div class="hero-chip c2"><div class="k">go<span>·</span>live</div><div class="t">adopción real desde el día uno</div></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="marquee">
+    <span>No te soltamos la mano <svg class="fishmark"><use href="#tuna"></use></svg> Somos tu soporte local <svg class="fishmark"><use href="#tuna"></use></svg> Adopción real desde el día uno <svg class="fishmark"><use href="#tuna"></use></svg> Continuidad operativa, de verdad <svg class="fishmark"><use href="#tuna"></use></svg></span>
+    <span>No te soltamos la mano <svg class="fishmark"><use href="#tuna"></use></svg> Somos tu soporte local <svg class="fishmark"><use href="#tuna"></use></svg> Adopción real desde el día uno <svg class="fishmark"><use href="#tuna"></use></svg> Continuidad operativa, de verdad <svg class="fishmark"><use href="#tuna"></use></svg></span>
+  </div>
+</div>
+
+<section class="sec-pad wrap" id="distincion">
+  <div class="sec-head reveal">
+    <span class="sec-num"><b>01</b> — Lo que nos hace distintos</span>
+    <h2 class="title">No vendemos software.<br><em>Acompañamos</em> tu operación.</h2>
+  </div>
+  <div class="dist-grid">
+    <article class="card reveal"><div class="badge-n">01</div><h3>Hecho a tu medida</h3><p>Configuramos Odoo a la medida de tu empresa: a tus procesos, tu rubro y tu forma de trabajar.</p></article>
+    <article class="card reveal"><div class="badge-n">02</div><h3>Crecemos con vos</h3><p>El contexto en el que operás cambia y tu negocio también. Nos adaptamos a los cambios y vamos creciendo con vos. No te soltamos la mano.</p></article>
+    <article class="card reveal"><div class="badge-n">03</div><h3>Soporte local de verdad</h3><p>Equipo en Argentina que entiende tu contexto fiscal y operativo. Hablás con quien resuelve.</p></article>
+    <article class="card reveal"><div class="badge-n">04</div><h3>Tareas que corren solas</h3><p>Conciliación, cobranzas y reportes que corren todas las noches, con control humano. Tu operación no se frena.</p></article>
+    <article class="card reveal"><div class="badge-n">05</div><h3>Conectado a lo que ya usás</h3><p>Mercado Libre, TiendaNube, ARCA e integraciones custom a Odoo. Tus sistemas dejan de hablar idiomas distintos.</p></article>
+    <article class="card reveal"><div class="badge-n">06</div><h3>Flexibles y transparentes</h3><p>Alcance claro, sin letra chica. Te decimos qué conviene y qué no, con honestidad técnica.</p></article>
+  </div>
+</section>
+
+<section class="odoo sec-pad" id="odoo">
+  <div class="wrap">
+    <div class="odoo-top">
+      <div class="sec-head reveal">
+        <span class="sec-num"><b>02</b> — El motor de tu operación</span>
+        <h2 class="title">¿Qué es <em>Odoo?</em></h2>
+      </div>
+      <p class="lead reveal">Un sistema de gestión integral para empresas, diseñado para cubrir toda la operación: desde la gestión comercial hasta la contabilidad, pasando por atención al cliente, logística y proyectos.</p>
+    </div>
+    <div class="odoo-feats">
+      <article class="feat reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg></div><h4>Modular</h4><p>Activás solo los módulos que necesitás, cuando los necesitás.</p></article>
+      <article class="feat reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"></path></svg></div><h4>Integración total</h4><p>Todos los módulos integrados de forma nativa, sin conectores externos.</p></article>
+      <article class="feat reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2 4 6v6c0 5 8 8 8 8s8-3 8-8V6Z"></path><path d="m9 12 2 2 4-4"></path></svg></div><h4>Personalización</h4><p>Se adapta 100% a los procesos de tu empresa, no al revés.</p></article>
+      <article class="feat reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="4" width="19" height="13" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg></div><h4>Interfaz moderna</h4><p>UX intuitiva, accesible desde web y móvil, sin curva empinada.</p></article>
+    </div>
+    <div class="odoo-switch reveal">
+      <span class="from">De un software de un solo uso</span>
+      <span class="arw">→</span>
+      <span class="to">a una solución <em>todo en uno.</em></span>
+    </div>
+  </div>
+</section>
+
+<section class="cockpit sec-pad" id="automatizacion">
+  <div class="wrap cockpit-grid">
+    <div class="reveal">
+      <span class="eyebrow"><svg class="fishmark"><use href="#tuna"></use></svg> La capa que sumamos sobre Odoo</span>
+      <h2 class="title" style="margin-top:16px">Las tareas que nadie<br>quiere hacer,<br><em>corriendo solas.</em></h2>
+      <p class="lead" style="margin-top:20px">Conciliación, cobranzas y reportes que se ejecutan todas las noches sobre tu Odoo —con control humano—. Tu equipo llega a una operación que ya avanzó sin ellos.</p>
+      <ul class="cockpit-points">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg><span><b>Menos trabajo manual repetitivo.</b> Lo aburrido y propenso a error lo hace el sistema.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg><span><b>Conciliación al día, no a fin de mes.</b> Lo conciliable corre cada noche; lo que necesita criterio te queda marcado para validar.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg><span><b>Tu gente, en lo que importa.</b> Liberás horas para vender y decidir, no para tipear y conciliar.</span></li>
+      </ul>
+      <p class="cockpit-note"><span class="pulse-dot"></span> Automatización supervisada — vos tenés siempre la última palabra.</p>
+    </div>
+
+    <div class="reveal">
+      <div class="device-stage"><div class="device" role="img" aria-label="Panel de operación de HeyTuna mostrando tareas automáticas ejecutadas durante la noche.">
+        <div class="device-bar">
+          <span class="dots"><span></span><span></span><span></span></span>
+          <span class="tt">operación · anoche</span>
+          <span class="live"><i></i> en vivo</span>
+        </div>
+        <div class="device-body">
+          <div class="run">
+            <span class="rk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10m4 11V10m6 11V10m4 11V10M2 8l10-5 10 5"></path></svg></span>
+            <span class="rt"><b>Conciliación bancaria</b><span>03:02 · 12 a validar por tu equipo</span></span>
+            <span class="rs ok"><svg class="tick"><use href="#check"></use></svg> 130 conciliados</span>
+          </div>
+          <div class="run">
+            <span class="rk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"></path></svg></span>
+            <span class="rt"><b>Recordatorios de cobranza</b><span>03:14 · vencimientos del día</span></span>
+            <span class="rs ok"><svg class="tick"><use href="#check"></use></svg> 17 enviados</span>
+          </div>
+          <div class="run">
+            <span class="rk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2v6h-6M3 22v-6h6M3 8a9 9 0 0 1 15-3l3 3M21 16a9 9 0 0 1-15 3l-3-3"></path></svg></span>
+            <span class="rt"><b>Sync Mercado Libre + TiendaNube</b><span>tiempo real · stock y precios</span></span>
+            <span class="rs ok"><svg class="tick"><use href="#check"></use></svg> al día</span>
+          </div>
+          <div class="run">
+            <span class="rk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M8 16V9m5 7V5m5 11v-5"></path></svg></span>
+            <span class="rt"><b>Reporte de ventas diario</b><span>entrega programada · 07:00</span></span>
+            <span class="rs run-now"><span class="spin"></span> en curso</span>
+          </div>
+        </div>
+        <div class="device-foot">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 8 11 8 11s8-6 8-11V5Z"></path></svg>
+          <span>Todo con control humano. Vos revisás; el sistema <b>ejecuta</b>.</span>
+        </div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec-pad wrap" id="industrias">
+  <div class="sec-head reveal">
+    <span class="sec-num"><b>03</b> — Industrias</span>
+    <h2 class="title">Industrias en las que<br><em>nos especializamos.</em></h2>
+  </div>
+
+  <div class="tabs-head reveal" role="tablist" aria-label="Industrias">
+    <span class="tab-ind" aria-hidden="true"></span>
+    <button class="tab active" data-tab="retail" role="tab"><span class="tn">01</span> Retail</button>
+    <button class="tab" data-tab="mayorista" role="tab"><span class="tn">02</span> Mayorista / Distribución</button>
+    <button class="tab" data-tab="inmobiliaria" role="tab"><span class="tn">03</span> Desarrollo Inmobiliario</button>
+    <button class="tab" data-tab="franquicias" role="tab"><span class="tn">04</span> Franquicias</button>
+  </div>
+
+  <div class="panel active" id="retail" role="tabpanel">
+    <div class="panel-head"><h3>Retail</h3><p class="pdesc">Venta omnicanal, fidelización y control de inventario para tiendas físicas y digitales.</p></div>
+    <table class="kpi-table"><thead><tr><th>Caso de uso</th><th>Módulos clave</th><th>Funcionalidad crítica</th><th>KPI impactado</th></tr></thead><tbody>
+      <tr><td class="uc" data-l="Caso de uso">Sucursales</td><td class="mods" data-l="Módulos">POS · Promociones · Productos</td><td class="crit" data-l="Funcionalidad">MultiCaja · Métodos de pago · Señas · Gift card · Cuentas corrientes · Online y offline · Comisiones</td><td class="kpi" data-l="KPI"><span class="kpi-pill">Ticket promedio · ventas por local</span></td></tr>
+      <tr><td class="uc" data-l="Caso de uso">Ecommerce integrado / Omnicanalidad</td><td class="mods" data-l="Módulos">TiendaNube · Mercado Libre · Ecommerce custom</td><td class="crit" data-l="Funcionalidad">Inventario compartido · Publicación · Reserva de stock en POS · Asignación de órdenes por cercanía · Despacho multidepósito · Listas de precio por canal</td><td class="kpi" data-l="KPI"><span class="kpi-pill">Ventas online · quiebres y sobreventa</span></td></tr>
+      <tr><td class="uc" data-l="Caso de uso">Fidelización y retención</td><td class="mods" data-l="Módulos">CRM · Marketing · Lealtad · WhatsApp</td><td class="crit" data-l="Funcionalidad">Puntos · Segmentación de audiencias · Campañas de WhatsApp · Email marketing</td><td class="kpi" data-l="KPI"><span class="kpi-pill">Recompra (clientes que vuelven)</span></td></tr>
+      <tr><td class="uc" data-l="Caso de uso">Multilocal</td><td class="mods" data-l="Módulos">Inventario · Contabilidad · Reporting</td><td class="crit" data-l="Funcionalidad">P&amp;L por sucursal · Reposición por canal · Centros de costos</td><td class="kpi" data-l="KPI"><span class="kpi-pill">Rentabilidad por local</span></td></tr>
+    </tbody></table>
+  </div>
+
+  <div class="panel" id="mayorista" role="tabpanel">
+    <div class="panel-head"><h3>Mayorista / Distribución</h3><p class="pdesc">Portal B2B, crédito, multidepósito y comex para mover volumen con control.</p></div>
+    <table class="kpi-table"><thead><tr><th>Caso de uso</th><th>Módulos clave</th><th>Funcionalidad crítica</th><th>KPI impactado</th></tr></thead><tbody>
+      <tr><td class="uc" data-l="Caso de uso">CRM · WhatsApp</td><td class="mods" data-l="Módulos">Ventas · eCommerce · Inventario · WhatsApp</td><td class="crit" data-l="Funcionalidad">Bandeja consolidada · Carga de pedidos · Listas de precio por cliente · Límites de crédito · Pedidos sin intervención</td><td class="kpi" data-l="KPI"><span class="kpi-pill">Tiempo de respuesta · pedidos atendidos</span></td></tr>
+      <tr><td class="uc" data-l="Caso de uso">Vendedores y cobranza</td><td class="mods" data-l="Módulos">Ventas · CRM · Contabilidad</td><td class="crit" data-l="Funcionalidad">Comisiones por vendedor · Seguimiento de cartera · Cuenta corriente por cliente</td><td class="kpi" data-l="KPI"><span class="kpi-pill">Días de cobranza · deuda vencida</span></td></tr>
+      <tr><td class="uc" data-l="Caso de uso">Multidepósito</td><td class="mods" data-l="Módulos">Inventario · Compras</td><td class="crit" data-l="Funcionalidad">Reglas push/pull entre depósitos · Reposición automática</td><td class="kpi" data-l="KPI"><span class="kpi-pill">Quiebres · pedidos completos</span></td></tr>
+      <tr><td class="uc" data-l="Caso de uso">Comex e importación</td><td class="mods" data-l="Módulos">Compras · Contabilidad</td><td class="crit" data-l="Funcionalidad">Costeo de importación (landed cost): Derechos · Flete · FX imputados por operación</td><td class="kpi" data-l="KPI"><span class="kpi-pill">Margen real por importación</span></td></tr>
+    </tbody></table>
+  </div>
+
+  <div class="panel" id="inmobiliaria" role="tabpanel">
+    <div class="panel-head"><h3>Desarrollo Inmobiliario</h3><p class="pdesc">Pipeline de unidades, fideicomisos y control de obra de punta a punta.</p></div>
+    <table class="kpi-table"><thead><tr><th>Caso de uso</th><th>Módulos clave</th><th>Funcionalidad crítica</th><th>KPI impactado</th></tr></thead><tbody>
+      <tr><td class="uc" data-l="Caso de uso">Gestión de propiedades</td><td class="mods" data-l="Módulos">CRM · Ventas · Propiedades</td><td class="crit" data-l="Funcionalidad">Embudo reserva → boleto → escritura con seguimiento por unidad.</td><td class="kpi" data-l="KPI"><span class="kpi-pill">Conversión · ritmo de venta</span></td></tr>
+      <tr><td class="uc" data-l="Caso de uso">Portal del inversor</td><td class="mods" data-l="Módulos">Propiedades · Portal</td><td class="crit" data-l="Funcionalidad">Login de inversor · Contratos · Documentos · Planos · Avance de obra · Cuenta corriente</td><td class="kpi" data-l="KPI"><span class="kpi-pill">Consultas de inversores · horas de reporte</span></td></tr>
+      <tr><td class="uc" data-l="Caso de uso">Fideicomisos y costeo</td><td class="mods" data-l="Módulos">Contabilidad · Proyectos</td><td class="crit" data-l="Funcionalidad">Contabilidad de fideicomiso · Presupuestos · Acopios · Facturación por inversor/unidad · Centros de costos · Multi razón social</td><td class="kpi" data-l="KPI"><span class="kpi-pill">Desvío de presupuesto</span></td></tr>
+      <tr><td class="uc" data-l="Caso de uso">Proyecto de obra</td><td class="mods" data-l="Módulos">Proyectos · Documentos · Compras</td><td class="crit" data-l="Funcionalidad">Etapas de obra · Cronograma (Gantt) · Hitos y dependencias · Certificaciones de contratistas · Documentación de obra (planos, permisos)</td><td class="kpi" data-l="KPI"><span class="kpi-pill">Cumplimiento de plazos · rentabilidad por proyecto</span></td></tr>
+    </tbody></table>
+  </div>
+
+  <div class="panel" id="franquicias" role="tabpanel">
+    <div class="panel-head"><h3>Franquicias</h3><p class="pdesc">Multicompany, cuenta corriente intercompany y portal del franquiciado en un solo entorno. Ya lo corremos en nuestra propia operación.</p></div>
+    <table class="kpi-table"><thead><tr><th>Caso de uso</th><th>Módulos clave</th><th>Funcionalidad crítica</th><th>KPI impactado</th></tr></thead><tbody>
+      <tr><td class="uc" data-l="Caso de uso">Un entorno, todas las sucursales</td><td class="mods" data-l="Módulos">Multicompañía · Contabilidad · Inventario</td><td class="crit" data-l="Funcionalidad">Maestro de productos compartido · Listas de precio compartidas · Contabilidad por compañía</td><td class="kpi" data-l="KPI"><span class="kpi-pill">Días para cerrar el mes</span></td></tr>
+      <tr><td class="uc" data-l="Caso de uso">Cuenta corriente intercompany automática</td><td class="mods" data-l="Módulos">Contabilidad · Ventas · Inventario</td><td class="crit" data-l="Funcionalidad">NCs · Gift cards · Intercambios de mercadería · Listas de precio intercompany</td><td class="kpi" data-l="KPI"><span class="kpi-pill">Horas de conciliación entre locales</span></td></tr>
+      <tr><td class="uc" data-l="Caso de uso">Portal del franquiciado</td><td class="mods" data-l="Módulos">Portal · Ventas · Inventario</td><td class="crit" data-l="Funcionalidad">Pedidos self-service · Cuenta corriente · Reportes propios · Permisos por compañía</td><td class="kpi" data-l="KPI"><span class="kpi-pill">Pedidos sin intervención · consultas</span></td></tr>
+      <tr><td class="uc" data-l="Caso de uso">Tablero del grupo</td><td class="mods" data-l="Módulos">Reporting · Contabilidad</td><td class="crit" data-l="Funcionalidad">Ventas · Stock · Márgenes por local y por compañía · Permisos por nivel</td><td class="kpi" data-l="KPI"><span class="kpi-pill">Rentabilidad por local</span></td></tr>
+    </tbody></table>
+  </div>
+</section>
+
+<section class="method sec-pad" id="nosotros">
+  <div class="wave-top" aria-hidden="true"><svg viewBox="0 0 1440 60" preserveAspectRatio="none"><path fill="var(--cream-2)" d="M0 0H1440V30C1140 50 980 6 720 24 460 42 300 8 0 28Z"></path></svg></div>
+  <div class="wave-bottom" aria-hidden="true"><svg viewBox="0 0 1440 60" preserveAspectRatio="none"><path fill="var(--cream)" d="M0 60H1440V30C1140 10 980 54 720 36 460 18 300 52 0 32Z"></path></svg></div>
+  <div class="method-bg" aria-hidden="true">
+    <canvas data-school=""></canvas>
+    <div class="ov"></div>
+  </div>
+  <div class="wrap method-grid">
+    <div class="reveal">
+      <span class="eyebrow"><svg class="fishmark"><use href="#tuna"></use></svg> 04 — Quiénes Somos</span>
+      <h2>Continuidad operativa,<br><em>de verdad.</em></h2>
+      <div class="stat-row" style="margin-top:34px">
+        <div class="stat"><div class="v">★</div><div class="l"><b>Partner Oficial de Odoo</b><span>Certificados, especializados en Argentina</span></div></div>
+        <div class="stat"><div class="v">1</div><div class="l"><b>Adopción real desde el go-live</b><span>Valor desde el primer día, no en seis meses</span></div></div>
+        <div class="stat"><div class="v">0</div><div class="l"><b>Pausas en tu crecimiento</b><span>Migramos sin frenar la operación</span></div></div>
+      </div>
+    </div>
+    <div class="body reveal">
+      <p>Antes de implementar sistemas, los sufrimos. Hoy operamos nuestras propias empresas sobre Odoo — sabemos lo que es pagar sueldos, perseguir una cobranza y cerrar un mes en Argentina. Todo lo que te ofrecemos ya lo probamos y lo usamos, en negocios que seguimos manejando.</p>
+      <p>Implementar un ERP no es un proyecto tecnológico: es una decisión operativa crítica. Gran parte de los fracasos no radican en la herramienta, sino en su ejecución. En HeyTuna acompañamos a negocios que requieren continuidad total y no pueden pausar su crecimiento — esa es la premisa de toda nuestra metodología.</p>
+      <p style="margin-top:28px"><a href="#demo" class="btn btn--accent">Solicitá una demo <span class="arw">→</span></a></p>
+    </div>
+  </div>
+
+  <div class="wrap team">
+    <p class="team-lab reveal"><svg class="fishmark"><use href="#tuna"></use></svg> El equipo</p>
+    <div class="team-grid">
+      <article class="member reveal">
+        <div class="avatar"><img src="assets/team/ezequiel.png" alt="Ezequiel"></div>
+        <h4>Ezequiel</h4>
+        <span class="role">Fundador HeyTuna</span>
+        <p>Emprendedor serial y fundador de Heben. Apasionado de resolver problemas para PyMEs.</p>
+      </article>
+      <article class="member reveal">
+        <div class="avatar"><img src="assets/team/enzo.png" alt="Enzo"></div>
+        <h4>Enzo</h4>
+        <span class="role">Gerente Desarrollo</span>
+        <p>Ingeniero especialista en Odoo Enterprise V13+. Fanático de Claude AI.</p>
+      </article>
+      <article class="member reveal">
+        <div class="avatar"><img src="assets/team/nadia.png" alt="Nadia"></div>
+        <h4>Nadia</h4>
+        <span class="role">Gerente Funcional</span>
+        <p>Funcional especialista en Odoo Enterprise V13+. Apasionada en Odoo, AFIP y procesos.</p>
+      </article>
+      <article class="member reveal">
+        <div class="avatar"><img src="assets/team/jimmy.png" alt="Jimmy"></div>
+        <h4>Jimmy</h4>
+        <span class="role">Gerente Comercial</span>
+        <p>Comercial Enterprise B2B con experiencia en Odoo V17+. Apasionado del Real Estate y de desarrollar nuevos negocios.</p>
+      </article>
+      <article class="member reveal">
+        <div class="avatar"><img src="assets/team/ariel.png" alt="Ariel"></div>
+        <h4>Ariel</h4>
+        <span class="role">QA y Soporte</span>
+        <p>Especialista en Odoo V18+. Fanático del fútbol y la pesca.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec-pad wrap" id="metodo">
+  <div class="sec-head reveal">
+    <span class="sec-num"><b>05</b> — Cómo trabajamos</span>
+    <h2 class="title">Un método para que<br><em>no se rompa nada.</em></h2>
+  </div>
+  <ol class="steps">
+    <li class="step reveal"><span class="step-n">01</span><h3>Diagnóstico</h3><p>Identificación de necesidades y ineficiencias clave para proyectar soluciones a la medida de tu negocio.</p></li>
+    <li class="step reveal"><span class="step-n">02</span><h3>Configuración</h3><p>En base al diagnostico, adaptamos Odoo a tus procesos, no al revés. Configuramos lo que de verdad suma a tu operación.</p></li>
+    <li class="step reveal"><span class="step-n">03</span><h3>Go-live sin frenar</h3><p>Migración íntegra de datos, capacitación a usuarios y puesta en marcha con acompañamiento continuo para asegurar el éxito</p></li>
+    <li class="step reveal"><span class="step-n">04</span><h3>Operación continua</h3><p>Acá empieza lo importante: tareas repetitivas que corren solas —conciliación, cobranzas, reportes—, mejoras todos los meses y un equipo que conoce tu negocio. No te soltamos la mano.</p></li>
+  </ol>
+</section>
+
+<section class="trust">
+  <div class="wrap trust-in">
+    <p class="trust-lab reveal">Confían en <b>HeyTuna</b></p>
+    <div class="trust-row reveal">
+      <a class="client" href="https://heben.com.ar/" target="_blank" rel="noopener"><img class="client-ico" src="https://www.google.com/s2/favicons?domain=heben.com.ar&amp;sz=128" alt="Heben" loading="lazy"><span class="client-name">Heben</span></a>
+      <a class="client" href="https://www.growketing.com/" target="_blank" rel="noopener"><img class="client-ico" src="https://www.google.com/s2/favicons?domain=growketing.com&amp;sz=128" alt="Growketing" loading="lazy"><span class="client-name">Growketing</span></a>
+      <a class="client" href="https://www.leukiluminacion.com/" target="_blank" rel="noopener"><img class="client-ico" src="https://www.google.com/s2/favicons?domain=leukiluminacion.com&amp;sz=128" alt="Leuk Iluminación" loading="lazy"><span class="client-name">Leuk</span></a>
+      <a class="client" href="https://www.casajonas.com.ar/" target="_blank" rel="noopener"><img class="client-ico" src="https://www.google.com/s2/favicons?domain=casajonas.com.ar&amp;sz=128" alt="Casa Jonas" loading="lazy"><span class="client-name">Casa Jonas</span></a>
+      <a class="client" href="https://comprandoengrupo.com/ar/" target="_blank" rel="noopener"><img class="client-ico" src="https://www.google.com/s2/favicons?domain=comprandoengrupo.com&amp;sz=128" alt="Comprando en Grupo" loading="lazy"><span class="client-name">Comprando en Grupo</span></a>
+      <a class="client" href="https://www.estudiopink.com.ar/" target="_blank" rel="noopener"><img class="client-ico" src="https://www.google.com/s2/favicons?domain=estudiopink.com.ar&amp;sz=128" alt="Estudio Pink" loading="lazy"><span class="client-name">Estudio Pink</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec-pad wrap" id="demo">
+  <div class="cta-grid">
+    <div class="reveal">
+      <span class="sec-num"><b>06</b> — Hablemos</span>
+      <h2 class="title" style="margin-top:16px">Hablemos en serio<br><em>de tu operación.</em></h2>
+      <p class="lead" style="margin-top:20px">Contanos cómo trabajás y te decimos qué te conviene y qué no.</p>
+      <div class="hero-trust" style="margin-top:24px"><svg width="20" height="20" style="color:var(--coral)"><use href="#check"></use></svg> Equipo local — sin call centers.</div>
+    </div>
+    <form class="card-form reveal" id="demoForm" novalidate="">
+      <div class="form-grid">
+        <div class="field"><label>Nombre <span class="req">*</span></label><input required="" name="nombre" autocomplete="given-name"></div>
+        <div class="field"><label>Apellido <span class="req">*</span></label><input required="" name="apellido" autocomplete="family-name"></div>
+        <div class="field"><label>Email <span class="req">*</span></label><input required="" type="email" name="email" autocomplete="email"></div>
+        <div class="field"><label>Teléfono <span class="req">*</span></label><input required="" name="tel" inputmode="tel" autocomplete="tel"></div>
+        <div class="field"><label>Website</label><input name="web" placeholder="empresa.com"></div>
+        <div class="field"><label>Número de empleados</label><select name="empleados"><option value="" disabled="" selected="">Tamaño de tu empresa</option><option>1 – 10</option><option>11 – 50</option><option>51 – 200</option><option>201 – 500</option><option>+500</option></select></div>
+        <div class="field full"><label>Mensaje</label><textarea name="mensaje" placeholder="Contanos qué necesitás resolver…"></textarea></div>
+      </div>
+      <button type="submit" class="btn btn--accent btn--lg" style="margin-top:22px;width:100%;justify-content:center">Solicitar Demo Gratuita <span class="arw">→</span></button>
+      <div class="form-ok" data-ok=""><svg width="20" height="20"><use href="#check"></use></svg> ¡Recibido! Un equipo local de HeyTuna te contacta a la brevedad.</div>
+    </form>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="#top"><svg class="tile" viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="14" fill="#12745A"></rect><g transform="translate(7 13) scale(.27)" style="color:#fff"><use href="#tuna"></use></g></svg><span class="wm">Hey<b>Tuna</b></span></a>
+        <p>Partner Oficial de Odoo. Equipo técnico y funcional senior que acompaña a las PyMEs de Argentina — sin soltarte la mano.</p>
+      </div>
+      <div><h5>Navegación</h5><ul><li><a href="#top">Inicio</a></li><li><a href="#nosotros">Quiénes Somos</a></li><li><a href="#industrias">Industrias</a></li></ul></div>
+      <div><h5>Empezá</h5><ul><li><a href="#odoo">¿Qué es Odoo?</a></li><li><a href="#demo">Prueba gratis Odoo</a></li><li><a href="#demo">Solicitar Demo</a></li><li><a href="#demo">Hablemos</a></li></ul></div>
+    </div>
+    <div class="foot-bot"><span>© 2026 HeyTuna — Todos los derechos reservados.</span><span>Partner Oficial de Odoo · Argentina</span></div>
+  </div>
+</footer>
+
+<a class="demo-dock" id="demoDock" href="#demo" aria-label="Ver demo de HeyTuna">
+  <span class="btn btn--accent btn--lg"><span class="dot"></span> Ver demo <span class="arw">→</span></span>
+</a>
+
+<div class="cookie" id="cookieBar" role="dialog" aria-live="polite" aria-label="Consentimiento de cookies" style="position:fixed;left:0;right:0;bottom:0;z-index:60;padding:16px var(--gut);transform:translateY(140%);transition:transform .5s var(--ease);pointer-events:none">
+  <div style="max-width:var(--maxw);margin:0 auto;background:var(--night);color:var(--on-night);border:1.5px solid rgba(235,241,234,.16);border-radius:var(--r);box-shadow:0 22px 60px -18px rgba(15,69,52,.7);padding:22px 26px;display:flex;flex-wrap:wrap;align-items:center;gap:16px 30px">
+    <div style="flex:1 1 380px;min-width:260px">
+      <p style="font-family:var(--disp);font-weight:700;font-size:1.1rem;letter-spacing:-.02em;margin:0 0 5px;display:flex;align-items:center;gap:9px"><svg class="fishmark" style="width:22px;height:14px;color:var(--on-night)"><use href="#tuna"></use></svg> Tu privacidad importa</p>
+      <p style="margin:0;font-size:.95rem;line-height:1.55;color:rgba(235,241,234,.82)">Usamos cookies propias y de terceros para mejorar tu experiencia y analizar el tráfico del sitio. Podés aceptar o rechazar el uso de cookies no esenciales. Más detalles en nuestra <a href="#nosotros" style="color:#fff;text-decoration:underline;text-underline-offset:2px">Política de Privacidad</a>.</p>
+    </div>
+    <div style="display:flex;gap:12px;flex:none;flex-wrap:wrap">
+      <button type="button" id="cookieDecline" class="btn" style="--bg:transparent;--fg:var(--on-night);border-color:rgba(235,241,234,.34)">Rechazar</button>
+      <button type="button" id="cookieAccept" class="btn btn--accent">Aceptar todo</button>
+    </div>
+  </div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;accent&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#128264&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;ctaColor&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#CF2A63&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;darkAnchor&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#0F4534&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;showFishBackground&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    const DEF_ACCENT = '#12745A', DEF_CTA = '#CF2A63', DEF_DARK = '#0F4534';
+    const accent = this.props.accent ?? DEF_ACCENT;
+    const cta    = this.props.ctaColor ?? DEF_CTA;
+    const dark   = this.props.darkAnchor ?? DEF_DARK;
+    const fish   = this.props.showFishBackground ?? true;
+
+    const s = {};
+    if (accent !== DEF_ACCENT) {
+      s['--coral']       = accent;
+      s['--coral-deep']  = `color-mix(in oklab, ${accent} 86%, #000)`;
+      s['--coral-dark']  = `color-mix(in oklab, ${accent} 80%, #000)`;
+      s['--coral-tint']  = `color-mix(in oklab, ${accent} 15%, var(--cream))`;
+      s['--coral-tint2'] = `color-mix(in oklab, ${accent} 26%, var(--cream))`;
+      s['--teal']        = `color-mix(in oklab, ${accent} 64%, #fff)`;
+      s['--teal-tint']   = `color-mix(in oklab, ${accent} 13%, var(--cream))`;
+    }
+    if (cta !== DEF_CTA) {
+      s['--pulpa']      = cta;
+      s['--pulpa-deep'] = `color-mix(in oklab, ${cta} 84%, #000)`;
+    }
+    if (dark !== DEF_DARK) {
+      s['--night']     = dark;
+      s['--night-2']   = `color-mix(in oklab, ${dark} 82%, #fff)`;
+      s['--teal-deep'] = dark;
+    }
+    if (!fish) s['--method-bg-opacity'] = '0';
+
+    return { rootStyle: s };
+  }
+
+  componentDidMount() {
+    const root = document;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // ---- nav scroll state ----
+    const nav = root.getElementById('nav');
+    if (nav) {
+      const onScroll = () => nav.classList.toggle('scrolled', scrollY > 12);
+      onScroll(); addEventListener('scroll', onScroll, { passive: true });
+    }
+
+    // ---- mobile menu ----
+    const mmenu = root.getElementById('mmenu');
+    const burger = root.getElementById('burger');
+    if (mmenu && burger) {
+      burger.addEventListener('click', () => { mmenu.classList.add('open'); document.body.style.overflow = 'hidden'; });
+      const closeM = () => { mmenu.classList.remove('open'); document.body.style.overflow = ''; };
+      const mclose = root.getElementById('mclose');
+      if (mclose) mclose.addEventListener('click', closeM);
+      mmenu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeM));
+    }
+
+    // ---- industry tabs ----
+    const tabs = root.querySelectorAll('.tab'), panels = root.querySelectorAll('.panel');
+    const tabInd = root.querySelector('.tab-ind');
+    const moveInd = (t) => {
+      if (!tabInd || !t) return;
+      tabInd.style.left = t.offsetLeft + 'px'; tabInd.style.top = t.offsetTop + 'px';
+      tabInd.style.width = t.offsetWidth + 'px'; tabInd.style.height = t.offsetHeight + 'px';
+    };
+    tabs.forEach(t => t.addEventListener('click', () => {
+      const id = t.dataset.tab;
+      tabs.forEach(x => x.classList.toggle('active', x === t));
+      panels.forEach(p => p.classList.toggle('active', p.id === id));
+      moveInd(t);
+    }));
+    const initInd = () => moveInd(root.querySelector('.tab.active'));
+    addEventListener('resize', initInd);
+    requestAnimationFrame(initInd);
+    setTimeout(initInd, 120);
+
+    // ---- reveal on scroll ----
+    if (!reduce && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver(es => es.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      }), { threshold: .12, rootMargin: '0px 0px -8% 0px' });
+      root.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = Math.min(i % 6, 5) * 55 + 'ms'; io.observe(el); });
+    } else root.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+    // Fallback: if IO never fires in this environment, reveal everything anyway.
+    setTimeout(() => root.querySelectorAll('.reveal:not(.in)').forEach(el => el.classList.add('in')), 450);
+
+    // ---- interactive school of tuna (deep-water section bg) ----
+    (function () {
+      const canvas = root.querySelector('.method-bg [data-school]');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const CORAL = '#569B76', CREAM = '#EDE9E2';
+      let W = 0, H = 0, DPR = 1;
+      function resize() {
+        DPR = Math.min(window.devicePixelRatio || 1, 2);
+        W = canvas.clientWidth; H = canvas.clientHeight;
+        canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
+        ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      }
+      resize(); addEventListener('resize', () => { resize(); spawn(); });
+
+      const mouse = { x: -9999, y: -9999, active: false };
+      const setP = (x, y) => { const r = canvas.getBoundingClientRect(); mouse.x = x - r.left; mouse.y = y - r.top; mouse.active = true; };
+      addEventListener('mousemove', e => setP(e.clientX, e.clientY), { passive: true });
+      addEventListener('touchmove', e => { const t = e.touches[0]; if (t) setP(t.clientX, t.clientY); }, { passive: true });
+
+      function drawTuna(t, L) {
+        const h = L * 0.30;
+        ctx.beginPath();
+        ctx.moveTo(-L * 0.42, -h * 0.22);
+        ctx.bezierCurveTo(-L * 0.10, -h, L * 0.22, -h * 0.78, L * 0.52, 0);
+        ctx.bezierCurveTo(L * 0.22, h * 0.78, -L * 0.10, h, -L * 0.42, h * 0.22);
+        ctx.closePath(); ctx.fillStyle = t.color; ctx.fill();
+        const sway = Math.sin(t.tail) * h * 0.5;
+        ctx.beginPath();
+        ctx.moveTo(-L * 0.40, -h * 0.18);
+        ctx.lineTo(-L * 0.74, -h * 1.0 + sway);
+        ctx.quadraticCurveTo(-L * 0.50, sway * 0.4, -L * 0.74, h * 1.0 + sway);
+        ctx.lineTo(-L * 0.40, h * 0.18);
+        ctx.quadraticCurveTo(-L * 0.50, 0, -L * 0.40, -h * 0.18);
+        ctx.closePath(); ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(L * 0.04, -h * 0.85); ctx.lineTo(-L * 0.14, -h * 1.55); ctx.lineTo(-L * 0.20, -h * 0.8);
+        ctx.closePath(); ctx.fill();
+        ctx.beginPath(); ctx.arc(L * 0.30, -h * 0.16, Math.max(1, L * 0.045), 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(20,15,12,.85)'; ctx.fill();
+      }
+
+      const CRUISE = 56, FLEE_R = 150, FLEE_F = 1700, SEP_R = 46;
+      const fish = [];
+      function spawn() {
+        fish.length = 0;
+        const n = Math.round(Math.min(20, Math.max(10, W / 95)));
+        for (let i = 0; i < n; i++) {
+          const a = Math.random() * Math.PI * 2;
+          fish.push({
+            x: Math.random() * W, y: Math.random() * H,
+            vx: Math.cos(a) * CRUISE, vy: Math.sin(a) * CRUISE,
+            size: 24 + Math.random() * 20, color: i === 0 ? '#CF2A63' : (Math.random() < 0.78 ? CORAL : CREAM),
+            wDir: a, tail: Math.random() * 6.28, alpha: 0.4 + Math.random() * 0.35
+          });
+        }
+      }
+      spawn();
+
+      function stepDraw(dt) {
+        for (let i = 0; i < fish.length; i++) {
+          const f = fish[i]; let ax = 0, ay = 0;
+          f.wDir += (Math.random() - 0.5) * 0.6 * dt * 6;
+          ax += Math.cos(f.wDir) * 26; ay += Math.sin(f.wDir) * 26;
+          for (let j = 0; j < fish.length; j++) {
+            if (i === j) continue;
+            const dx = f.x - fish[j].x, dy = f.y - fish[j].y, d2 = dx * dx + dy * dy;
+            if (d2 < SEP_R * SEP_R && d2 > 0.01) { const d = Math.sqrt(d2); ax += (dx / d) * (1 - d / SEP_R) * 90; ay += (dy / d) * (1 - d / SEP_R) * 90; }
+          }
+          let fleeing = 0;
+          if (mouse.active) {
+            const dx = f.x - mouse.x, dy = f.y - mouse.y, d = Math.hypot(dx, dy);
+            if (d < FLEE_R && d > 0.01) { const k = 1 - d / FLEE_R; fleeing = k; ax += (dx / d) * FLEE_F * k * k; ay += (dy / d) * FLEE_F * k * k; }
+          }
+          const m = 60;
+          if (f.x < m) ax += (m - f.x) * 3; if (f.x > W - m) ax -= (f.x - (W - m)) * 3;
+          if (f.y < m) ay += (m - f.y) * 3; if (f.y > H - m) ay -= (f.y - (H - m)) * 3;
+          f.vx += ax * dt; f.vy += ay * dt;
+          const sp = Math.hypot(f.vx, f.vy) || 0.0001;
+          const max = CRUISE * (1 + fleeing * 4.2), min = CRUISE * 0.65;
+          let target = sp > max ? max : sp < min ? min : sp + (CRUISE - sp) * dt * 0.8;
+          f.vx = (f.vx / sp) * target; f.vy = (f.vy / sp) * target;
+          f.x += f.vx * dt; f.y += f.vy * dt; f.tail += dt * (6 + target / 12);
+        }
+        ctx.clearRect(0, 0, W, H);
+        for (const f of fish) {
+          const ang = Math.atan2(f.vy, f.vx), wig = Math.sin(f.tail) * 0.12;
+          ctx.save(); ctx.translate(f.x, f.y); ctx.rotate(ang + wig);
+          if (Math.abs(ang) > Math.PI / 2) ctx.scale(1, -1);
+          ctx.globalAlpha = f.alpha; drawTuna(f, f.size); ctx.restore();
+        }
+        ctx.globalAlpha = 1;
+      }
+
+      if (reduce) { stepDraw(0.0001); return; }
+
+      let raf = 0, last = 0, running = false;
+      function loop(now) { let dt = (now - last) / 1000; last = now; if (dt > 0.05) dt = 0.05; stepDraw(dt); raf = requestAnimationFrame(loop); }
+      const start = () => { if (running) return; running = true; last = performance.now(); raf = requestAnimationFrame(loop); };
+      const stop = () => { running = false; cancelAnimationFrame(raf); };
+      const method = root.querySelector('.method');
+      if (method && 'IntersectionObserver' in window) {
+        new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? start() : stop()), { threshold: 0 }).observe(method);
+      } else start();
+      setTimeout(start, 450); // IO fallback — start() guards against double-run
+    })();
+
+    // ---- text-rotate (masked per-character spring) ----
+    root.querySelectorAll('[data-rotate]').forEach(el => {
+      let items; try { items = JSON.parse(el.dataset.rotate); } catch (e) { return; }
+      if (!Array.isArray(items) || items.length < 2) return;
+      const STAGGER = 30, HOLD = 2200, OUT_LEAD = 0.55;
+
+      if (reduce) {
+        let i = 0; el.textContent = items[0];
+        setInterval(() => { i = (i + 1) % items.length; el.textContent = items[i]; }, HOLD + 600);
+        return;
+      }
+
+      const render = (text) => {
+        el.textContent = '';
+        el.setAttribute('aria-label', text);
+        const words = text.split(' '); let i = 0;
+        words.forEach((word, wi) => {
+          const wspan = document.createElement('span');
+          wspan.className = 'word'; wspan.setAttribute('aria-hidden', 'true');
+          for (const c of word) {
+            const box = document.createElement('span'); box.className = 'ch';
+            const inner = document.createElement('span'); inner.className = 'inner';
+            inner.textContent = c;
+            inner.style.transform = 'translateY(110%)'; inner.style.opacity = '0';
+            inner.style.transitionDelay = (i * STAGGER) + 'ms';
+            box.appendChild(inner); wspan.appendChild(box);
+            requestAnimationFrame(() => requestAnimationFrame(() => {
+              inner.style.transform = 'translateY(0)'; inner.style.opacity = '1';
+            }));
+            i++;
+          }
+          el.appendChild(wspan);
+          if (wi < words.length - 1) { el.appendChild(document.createTextNode(' ')); i++; }
+        });
+        return i;
+      };
+      const leaveThenNext = (cb) => {
+        const inners = el.querySelectorAll('.inner');
+        inners.forEach((inner, k) => {
+          inner.style.transitionDelay = (k * STAGGER) + 'ms';
+          inner.style.transform = 'translateY(-110%)'; inner.style.opacity = '0';
+        });
+        setTimeout(cb, inners.length * STAGGER * OUT_LEAD + 360);
+      };
+
+      let idx = 0;
+      const tick = () => leaveThenNext(() => {
+        idx = (idx + 1) % items.length;
+        const n = render(items[idx]);
+        setTimeout(tick, n * STAGGER + 360 + HOLD);
+      });
+      const n0 = render(items[0]);
+      setTimeout(tick, n0 * STAGGER + 360 + HOLD);
+    });
+
+    // ---- spotlight cards ----
+    root.querySelectorAll('.card, .feat').forEach(c => {
+      c.addEventListener('pointermove', e => {
+        const r = c.getBoundingClientRect();
+        c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
+    });
+
+    // ---- count-up numbers ----
+    (function () {
+      const nums = root.querySelectorAll('[data-count]');
+      if (!nums.length) return;
+      const run = el => {
+        if (el.dataset.counted) return; el.dataset.counted = '1';
+        const to = +el.dataset.count;
+        if (reduce) { el.textContent = to; return; }
+        const t0 = performance.now(), dur = 1100;
+        const tick = now => {
+          const p = Math.min(1, (now - t0) / dur);
+          el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3)));
+          if (p < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      };
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((es) => es.forEach(e => {
+          if (e.isIntersecting) { run(e.target); io.unobserve(e.target); }
+        }), { threshold: 0.6 });
+        nums.forEach(n => io.observe(n));
+      } else nums.forEach(run);
+      setTimeout(() => nums.forEach(run), 600); // IO fallback
+    })();
+
+    // ---- form validation ----
+    root.querySelectorAll('form').forEach(f => f.addEventListener('submit', e => {
+      e.preventDefault(); let ok = true;
+      f.querySelectorAll('[required]').forEach(inp => {
+        const bad = !inp.value.trim() || (inp.type === 'email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(inp.value));
+        inp.style.borderColor = bad ? 'var(--coral)' : ''; if (bad) ok = false;
+      });
+      if (!ok) return;
+      const okEl = f.querySelector('[data-ok]'); if (okEl) okEl.classList.add('show');
+      f.querySelector('button[type=submit]').style.opacity = .55;
+    }));
+
+    // ---- persistent demo dock ----
+    (function () {
+      const dock = root.getElementById('demoDock'); if (!dock) return;
+      const demo = root.getElementById('demo');
+      let past = false, atDemo = false;
+      const apply = () => dock.classList.toggle('show', past && !atDemo);
+      const onS = () => { past = scrollY > innerHeight * 0.55; apply(); };
+      onS(); addEventListener('scroll', onS, { passive: true });
+      if (demo && 'IntersectionObserver' in window) {
+        new IntersectionObserver(es => { atDemo = es[0].isIntersecting; apply(); }, { rootMargin: '0px 0px -22% 0px' }).observe(demo);
+      }
+    })();
+
+    // ---- cockpit sequential light-up ----
+    (function () {
+      const c = root.querySelector('.cockpit'); if (!c) return;
+      if (reduce) { c.classList.add('lit'); return; }
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { c.classList.add('lit'); io.disconnect(); } }), { threshold: .28 });
+        io.observe(c);
+      } else c.classList.add('lit');
+      setTimeout(() => c.classList.add('lit'), 450); // IO fallback
+    })();
+
+    // ---- GDPR cookie consent ----
+    (function () {
+      const bar = root.getElementById('cookieBar'); if (!bar) return;
+      const KEY = 'ht-cookie-consent';
+      const show = () => { bar.style.transform = 'translateY(0)'; bar.style.pointerEvents = 'auto'; };
+      const hide = () => { bar.style.transform = 'translateY(140%)'; bar.style.pointerEvents = 'none'; };
+      const decide = (v) => { try { localStorage.setItem(KEY, v); } catch (e) {} hide(); };
+      let stored = null;
+      try { stored = localStorage.getItem(KEY); } catch (e) {}
+      if (stored !== 'accepted' && stored !== 'declined') setTimeout(show, 900);
+      const a = root.getElementById('cookieAccept');
+      const d = root.getElementById('cookieDecline');
+      if (a) a.addEventListener('click', () => decide('accepted'));
+      if (d) d.addEventListener('click', () => decide('declined'));
+    })();
+  }
+}
+</script>
+</body>
+</html>
